@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b20">
+<title>CENTRAL IA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#14275b,#050817 65%);
+ color:white;font-family:Arial,sans-serif;min-height:100vh;
+ padding:24px 16px 40px;
+}
+header{text-align:center;margin:12px 0 22px}
+h1{letter-spacing:4px;color:#65eaff;font-size:25px}
+header p{color:#9bb5d5;font-size:12px}
+.robot{height:205px;display:flex;align-items:center;justify-content:center}
+.bot{
+ width:145px;height:145px;border-radius:48%;
+ background:linear-gradient(145deg,#e8ffff,#5796db 55%,#102a67);
+ box-shadow:0 0 25px #00dfff,0 0 70px #087bff;
+ position:relative;animation:float 3s ease-in-out infinite;
+}
+.face{
+ position:absolute;inset:23px 17px;border-radius:45%;
+ background:#06152d;display:flex;align-items:center;
+ justify-content:center;gap:20px;
+}
+.eye{width:15px;height:22px;background:#39eaff;border-radius:50%;
+ box-shadow:0 0 13px #00dfff}
+.smile{position:absolute;bottom:17px;width:30px;height:12px;
+ border-bottom:3px solid #39eaff;border-radius:50%}
+@keyframes float{50%{transform:translateY(-12px)}}
+.status{text-align:center;color:#5fffd0;font-size:13px;margin:0 0 22px}
+h2{font-size:16px;color:#a9dfff;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card{
+ background:#101d3b;border:1px solid #24517c;
+ border-radius:15px;padding:17px 12px;color:white;
+ text-align:left;min-height:105px;
+}
+.card:active{background:#173c68}
+.card span{font-size:25px;display:block;margin-bottom:9px}
+.card b{font-size:14px}
+.card small{display:block;color:#a8bdd7;margin-top:6px}
+.panel{
+ margin-top:20px;background:#101d3b;border:1px solid #2475a5;
+ padding:17px;border-radius:17px;
+}
+input{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #416c91;background:#071329;
+ color:white;font-size:15px;margin:12px 0;
+}
+button.action{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:linear-gradient(90deg,#087de0,#00c9d9);
+ color:white;font-weight:bold;font-size:15px;
+}
+#selected{color:#62eaff}
+footer{text-align:center;color:#647d9c;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>CENTRAL IA</h1>
+<p>SEU ASSISTENTE PESSOAL INTELIGENTE</p>
+</header>
+
+<div class="robot">
+ <div class="bot">
+  <div class="face">
+   <div class="eye"></div><div class="eye"></div>
+   <div class="smile"></div>
+  </div>
+ </div>
+</div>
+<div class="status">● ROBÔ ONLINE · AGUARDANDO COMANDO</div>
+
+<h2>ESCOLHA SEU ASSISTENTE</h2>
+<div class="grid">
+ <button class="card" onclick="choose('Assistente IA')">
+  <span>🧠</span><b>Assistente IA</b>
+  <small>Converse e tire dúvidas</small>
+ </button>
+ <button class="card" onclick="choose('Organizador')">
+  <span>📅</span><b>Organizador</b>
+  <small>Planeje seu dia</small>
+ </button>
+ <button class="card" onclick="choose('Documentos')">
+  <span>📁</span><b>Documentos</b>
+  <small>Analise seus arquivos</small>
+ </button>
+ <button class="card" onclick="choose('WhatsApp e mensagens')">
+  <span>💬</span><b>Mensagens</b>
+  <small>Prepare suas respostas</small>
+ </button>
+ <button class="card" onclick="choose('Pesquisador')">
+  <span>🌐</span><b>Pesquisador</b>
+  <small>Pesquise informações</small>
+ </button>
+</div>
+
+<div class="panel">
+ <h2 id="selected">OLÁ! COMO POSSO AJUDAR?</h2>
+ <p id="description">Escolha um assistente acima e escreva seu comando.</p>
+ <input id="command" placeholder="Digite seu comando aqui...">
+ <button class="action" onclick="runBot()">EXECUTAR COMANDO ↗</button>
+</div>
+
+<footer>CENTRAL IA · VERSÃO 1.0</footer>
+
+<script>
+let current="";
+const descriptions={
+ "Assistente IA":"Responda minha solicitação com clareza e inteligência.",
+ "Organizador":"Organize minha tarefa e me ajude a planejar os próximos passos.",
+ "Documentos":"Ajude-me a analisar e interpretar este documento.",
+ "WhatsApp e mensagens":"Crie uma mensagem clara, natural e bem escrita.",
+ "Pesquisador":"Pesquise este assunto, compare fontes e apresente referências."
+};
+function choose(name){
+ current=name;
+ document.getElementById("selected").innerText=name.toUpperCase();
+ document.getElementById("description").innerText=descriptions[name];
+ document.getElementById("command").focus();
+}
+function runBot(){
+ const value=document.getElementById("command").value.trim();
+ if(!current){alert("Escolha primeiro um assistente!");return}
+ if(!value){alert("Digite seu comando!");return}
+ const prompt=descriptions[current]+"\n\nMinha solicitação: "+value;
+ navigator.clipboard.writeText(prompt).then(()=>{
+  alert("Comando copiado! Agora abra o ChatGPT e cole sua solicitação.");
+  window.open("https://chatgpt.com/","_blank");
+ }).catch(()=>{
+  alert("Não foi possível copiar automaticamente. Tente novamente pelo Safari.");
+ });
+}
+</script>
+</body>
+</html>
